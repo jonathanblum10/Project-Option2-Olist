@@ -1,0 +1,27 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+order_id,str,Unique Identification for each order,order_items.csv,Original ID from raw dataset,"Primary Key with 25,000 Unique ID's"
+customer_id,str,Customer Identification for the order,order_items.csv,"Original customer ID from raw dataset, no transformation","Foreign key, used to identify the same customer through multiple orders"
+order_status,str,"The order status that lets us know the whereabouts of the order, delivered or canceled",order_items.csv,"Original order status from raw dataset, no transformation",Used to show up where the order is at in the delivery process
+order_purchase_timestamp,datetime64[us],The date and the time at which the order was purchased,order_items.csv,"converted into datetime using pd.to_datetime, invalid values will be missing","Used to calculcate the delivery, check for missing values."
+order_approved_at,datetime64[us],The time at which the order payment was approved,order_items.csv,"Original order time from raw dataset, no transformation","Could be missing, used with purchase time to calculate the approval delay, unaviable before approval"
+order_delivered_carrier_date,datetime64[us],,,,
+order_delivered_customer_date,datetime64[us],,,,
+order_estimated_delivery_date,datetime64[us],,,,
+item_count,float64,,,,
+product_count,float64,,,,
+seller_count,float64,,,,
+category_count,float64,,,,
+avg_product_weight_g,float64,,,,
+missing_category_items,float64,,,,
+total_price,float64,,,,
+total_freight,float64,,,,
+payment_count,int64,,,,
+max_installments,int64,,,,
+payment_type_count,int64,,,,
+total_payment,float64,,,,
+review_score,float64,,,,
+customer_state,str,,,,
+low_review,Int64,,,,
+freight_to_price_ratio,float64,,,,
+delivery_days,float64,,,,
+delivery_delay_days,float64,,,,
